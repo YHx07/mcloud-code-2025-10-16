@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реки России</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .rivers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .river-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .river-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .river-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        .river-info {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .river-info p {
+            margin: 5px 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .river-details h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .river-details p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .rivers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Реки России</h1>
+            <p>Крупнейшие водные артерии нашей страны</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Поиск рек...">
+        </div>
+
+        <div class="rivers-grid" id="riversContainer">
+            <!-- Реки будут добавлены через JavaScript -->
+        </div>
+    </div>
+
+    <div id="riverModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="river-details" id="riverDetails">
+                <!-- Детали реки -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные о реках
+        const rivers = [
+            {
+                name: "Волга",
+                length: "3530 км",
+                basin: "1 360 000 км²",
+                regions: "Тверская, Ярославская, Нижегородская, Татарстан и др.",
+                description: "Крупнейшая река Европы, впадает в Каспийское море. Имеет огромное экономическое значение для России.",
+                facts: ["Самая длинная река в Европе", "На Волге расположены 8 ГЭС", "В бассейне Волги проживает 40% населения России"]
+            },
+            {
+                name: "Енисей",
+                length: "3487 км",
+                basin: "2 580 000 км²",
+                regions: "Тува, Красноярский край, Хакасия",
+                description: "Одна из крупнейших рек мира, впадает в Карское море. Известна мощными паводками.",
+                facts: ["Самая полноводная река России", "Протекает через всю Сибирь", "На Енисее построены Саяно-Шушенская и Красноярская ГЭС"]
+            },
+            {
+                name: "Лена",
+                length: "4400 км",
+                basin: "2 490 000 км²",
+                regions: "Иркутская область, Якутия",
+                description: "Крупнейшая река Восточной Сибири, впадает в море Лаптевых. Известна своими ледовыми образованиями.",
+                facts: ["10-я по длине река в мире", "Промерзает до дна в верхнем течении", "Дельта Лены - охраняемая территория"]
+            },
+            {
+                name: "Обь",
+                length: "3650 км",
+                basin: "2 990 000 км²",
+                regions: "Алтайский край, Новосибирская, Томская области, ХМАО",
+                description: "Образуется слиянием Бии и Катуни, впадает в Обскую губу Карского моря.",
+                facts: ["Самый большой по площади бассейн в России", "Протекает через Западно-Сибирскую равнину", "Важнейшая транспортная артерия Сибири"]
+            },
+            {
+                name: "Амур",
+                length: "2824 км",
+                basin: "1 855 000 км²",
+                regions: "Забайкальский край, Амурская область, Хабаровский край",
+                description: "Река на Дальнем Востоке, образует границу с Китаем, впадает в Охотское море.",
+                facts: ["По Амуру проходит граница с Китаем", "Богатейшая ихтиофауна", "Подвержен катастрофическим наводнениям"]
+            },
+            {
+                name: "Дон",
+                length: "1870 км",
+                basin: "422 000 км²",
+                regions: "Тульская, Липецкая, Воронежская, Ростовская области",
+                description: "Река в южной части Европейской России, впадает в Азовское море. Исторически важный регион.",
+                facts: ["Одна из древнейших рек России", "Судоходна на протяжении 1590 км", "Связана с Волгой Волго-Донским каналом"]
+            }
+        ];
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            const riversContainer = document.getElementById('riversContainer');
+            const searchInput = document.getElementById('searchInput');
+            const modal = document.getElementById('riverModal');
+            const closeBtn = document.querySelector('.close');
+
+            // Отображение рек
+            function displayRivers(riversArray) {
+                riversContainer.innerHTML = '';
+                riversArray.forEach(river => {
+                    const riverCard = document.createElement('div');
+                    riverCard.className = 'river-card';
+                    riverCard.innerHTML = `
+                        <h3>${river.name}</h3>
+                        <div class="river-info">
+                            <p><strong>Длина:</strong> ${river.length}</p>
+                            <p><strong>Бассейн:</strong> ${river.basin}</p>
+                            <p><strong>Регионы:</strong> ${river.regions}</p>
+                        </div>
+                    `;
+                    riverCard.addEventListener('click', () => showRiverDetails(river));
+                    riversContainer.appendChild(riverCard);
+                });
+            }
+
+            // Показ деталей реки
+            function showRiverDetails(river) {
+                const details = document.getElementById('riverDetails');
+                details.innerHTML = `
+                    <h2>${river.name}</h2>
+                    <p><strong>Длина:</strong> ${river.length}</p>
+                    <p><strong>Площадь бассейна:</strong> ${river.basin}</p>
+                    <p><strong>Протекает через:</strong> ${river.regions}</p>
+                    <p><strong>Описание:</strong> ${river.description}</p>
+                    <p><strong>Интересные факты:</strong></p>
+                    <ul>
+                        ${river.facts.map(fact => `<li>${fact}</li>`).join('')}
+                    </ul>
+                `;
+                modal.style.display = 'flex';
+            }
+
+            // Поиск рек
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const filteredRivers = rivers.filter(river => 
+                    river.name.toLowerCase().includes(searchTerm) ||
+                    river.regions.toLowerCase().includes(searchTerm)
+                );
+                displayRivers(filteredRivers);
+            });
+
+            // Закрытие модального окна
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            // Первоначальная загрузка
+            displayRivers(rivers);
+        });
+    </script>
+</body>
+</html>

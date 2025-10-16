@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://apis.google.com/js/api.js"></script>
+</head>
+<body>
+    <header>
+        <h1 id="heading">Restaurant Menu</h1>
+        <div id="languageSelector">i
+            <button onclick="changeLanguage('en')">English</button>
+            <button onclick="changeLanguage('es')">Español</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="menu"></div>
+    </main>
+
+    <footer>
+        <div id="cart">
+            <h2 id="cartHeading">Cart</h2>
+            <ul id="cartItems"></ul>
+            <button id="checkoutBtn" onclick="checkout()">Checkout</button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
